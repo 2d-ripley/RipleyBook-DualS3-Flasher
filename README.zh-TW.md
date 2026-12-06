@@ -1,4 +1,4 @@
-# RipleyBookDual 3.0
+# RipleyBookDual 3.0.2
 
 **兩台 E-Ink 閱讀器，一本攤開的書；也可以各讀一本，並肩前進。**
 
@@ -9,6 +9,14 @@ RipleyBookDual 3.0 是專為 **M5Stack Paper S3** 製作的 EPUB 閱讀韌體。
 ![裝上書本式保護殼的兩台 Paper S3](docs/media/dual-s3.jpg)
 
 *兩台 Paper S3 並排使用；闔上時也像一本小書。*
+
+
+## 版本更新｜v3.0.2
+
+- 修正 v3.0.1 橫排（LTR）排版寬度錯誤，恢復頁邊距及正常換行，避免中英文右側切字。
+- 更新分頁快取，保留中日文 RTL 直排功能。
+- **Spread 連線前必須由右機選定 RTL／LTR；連線後兩機方向一致且不可更改。** 如需切換，先斷線再設定。RTL 向左前進、向右後退，不支援大捲角。
+- 3.0.2 已通過實機閱讀測試；公開 Factory 附件請查看 [Releases](https://github.com/2d-ripley/RipleyBook-DualS3-Flasher/releases)，一鍵刷機網站另行更新。下方 3.0 安裝驗證紀錄為歷史資料。
 
 ## 導覽
 
@@ -112,6 +120,8 @@ microSD 卡/
 
 **Parallel 3.0 可使用不同 EPUB（例如原文和譯本）**，不要求兩本書檔案相同；各自採用自己的排版與字型設定，不需要頁碼、字數或兩邊章節起點相同。
 
+**Spread：連線前先在右機設定 RTL／LTR，連線期間不可更改。**
+
 將兩台 Paper S3 放在左、右位置，各自開啟 EPUB，然後：
 
 1. **右機（主控）**：點畫面中央 → **More → Connection → Connect RIGHT (Leader)**。
@@ -206,7 +216,7 @@ Parallel 支援睡醒重連。結束連動時，各自的閱讀位置應保留�
 
 ## 韌體驗證與致謝
 
-**唯一 3.0 Full Factory 韌體（已通過實機驗收）**：[RipleyBookDual3.0-Full-Factory.bin](docs/firmware/RipleyBookDual3.0-Full-Factory.bin)  
+**歷史版本 3.0 Full Factory 韌體（已通過實機驗收）**：[RipleyBookDual3.0-Full-Factory.bin](docs/firmware/RipleyBookDual3.0-Full-Factory.bin)  
 **硬體**：M5Stack Paper S3／ESP32-S3，16 MB Flash  
 **Factory 寫入位址**：`0x0`  
 **大小**：6,333,440 bytes  
