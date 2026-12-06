@@ -1,4 +1,4 @@
-# RipleyBookDual 3.0
+# RipleyBookDual 3.0.2
 
 **Two E-Ink readers. One book opened across both screens—or two books moving forward side by side.**
 
@@ -9,6 +9,14 @@ RipleyBookDual 3.0 is an EPUB reader firmware for the **M5Stack Paper S3**. Ther
 ![Two Paper S3 readers in their book-style cases](docs/media/dual-s3-en.jpg)
 
 *Two Paper S3 readers can sit together like an open book—and close like one, too.*
+
+
+## Version update | v3.0.2
+
+- Fixes the v3.0.1 horizontal (LTR) pagination width regression, restoring margins and line wrapping and preventing right-edge clipping in Chinese and English.
+- Invalidates old pagination caches while retaining vertical Chinese/Japanese RTL reading.
+- **Before connecting in Spread, select RTL or LTR on the RIGHT reader. Both readers use the same direction after connecting; it cannot be changed while connected.** Disconnect before switching. RTL advances on the left and goes back on the right; large page curl is unavailable in RTL.
+- v3.0.2 has passed hardware reading tests. Check [Releases](https://github.com/2d-ripley/RipleyBook-DualS3-Flasher/releases) for the public Factory asset; the web installer update is separate. The 3.0 installation verification records below are historical.
 
 ## Contents
 
@@ -112,6 +120,8 @@ microSD card/
 
 **Parallel 3.0 can use two different EPUBs**, such as the original and its translation. Their pagination and absolute chapter numbering need not match.
 
+**Spread: select RTL/LTR on RIGHT before connecting; disconnect before changing direction.**
+
 Place the readers side by side, each with a book open:
 
 1. **RIGHT (leader):** Tap the page centre → **More → Connection → Connect RIGHT (Leader)**.
@@ -206,7 +216,7 @@ Open **Apps → Sudoku** to pick a difficulty or continue an unfinished puzzle. 
 
 ## Firmware integrity and acknowledgments
 
-**Single 3.0 Full Factory image (hardware-tested):** [RipleyBookDual3.0-Full-Factory.bin](docs/firmware/RipleyBookDual3.0-Full-Factory.bin)  
+**Historical 3.0 Full Factory image (hardware-tested):** [RipleyBookDual3.0-Full-Factory.bin](docs/firmware/RipleyBookDual3.0-Full-Factory.bin)  
 **Hardware:** M5Stack Paper S3 / ESP32-S3, 16 MB flash  
 **Factory flash offset:** `0x0`  
 **File size:** 6,333,440 bytes  
