@@ -11,6 +11,18 @@ RipleyBookDual 3.0 is an EPUB reader firmware for the **M5Stack Paper S3**. Ther
 *Two Paper S3 readers can sit together like an open book—and close like one, too.*
 
 
+## Version update | v3.0.3 — Offline dictionary
+
+The v3.0.3 R3b application passed the author's Paper S3 hardware tests on December 8, 2026, including dictionary lookup on both sides in Spread. The public Full Factory image is being prepared from that exact application; USB installation of the new composite image still requires its own verification. Until publication, the one-click installer remains on v3.0.2.
+
+- Added local, offline StarDict dictionary lookup in horizontally laid-out EPUB text.
+- Hold a word steadily for about **650 ms**, release, then tap **Look Up**. Normal short taps still turn pages or open the original reader menu. There is no additional Look Up row in More.
+- Both LEFT and RIGHT can look up words in Spread independently, without sending a page-turn request to the other reader.
+- Reduced lookup memory pressure using PSRAM for dictionary buffers and releasing temporary page data and rebuildable font caches.
+- Retains the v3.0.2 LTR margin fix, RTL vertical reading, Spread and Parallel 3.0. Direct word selection in vertical RTL text is not supported in this version.
+
+**Dictionary setup:** Copy a compatible StarDict dictionary folder containing its `.idx`, `.dict` (or `.dict.dz`) and preferably `.ifo` files to `/dictionaries/` at the microSD root. On each device select the dictionary in **Settings → Reader → Dictionary**. The first lookup may build an index; keep the SD card inserted. Dictionary data is separate from the Factory BIN. You can add your own compatible dictionaries; choose an appropriately licensed dictionary. Both readers need their own local dictionary files.
+
 ## Version update | v3.0.2
 
 - Fixes the v3.0.1 horizontal (LTR) pagination width regression, restoring margins and line wrapping and preventing right-edge clipping in Chinese and English.
