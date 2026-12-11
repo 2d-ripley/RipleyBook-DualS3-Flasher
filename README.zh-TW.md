@@ -1,4 +1,4 @@
-# RipleyBookDual 3.0.2
+# RipleyBookDual 3.0.4
 
 **兩台 E-Ink 閱讀器，一本攤開的書；也可以各讀一本，並肩前進。**
 
@@ -11,9 +11,13 @@ RipleyBookDual 3.0 是專為 **M5Stack Paper S3** 製作的 EPUB 閱讀韌體。
 *兩台 Paper S3 並排使用；闔上時也像一本小書。*
 
 
+## 版本更新｜v3.0.4 — Spread 休眠修正
+
+修正 RTL 直排 Spread 左機翻頁時右機提前休眠。左機翻頁會重設右機閒置計時；LTR、同步休眠及離線字典維持原有功能。R1 已通過實機驗收，Factory 使用相同應用程式，USB 首刷尚待另行驗證。
+
 ## 版本更新｜v3.0.3 — 離線字典
 
-v3.0.3 R3b 應用程式已於 2026-12-08 通過作者 Paper S3 實機驗收，包括 Spread 左右兩機查字。公開版 Full Factory 映像將使用同一顆已驗收的應用程式合併製作，新 Factory 仍需另行完成 USB 刷入／開機驗證；正式公開前，一鍵刷機網站維持 v3.0.2。
+v3.0.3 R3b 應用程式已於 2026-12-08 通過作者 Paper S3 實機驗收，包括 Spread 左右兩機查字。v3.0.3 Factory 隨後已正式公開。
 
 - 新增 EPUB 橫排文字的 StarDict 離線字典查詢。
 - **長按單字約 650 ms**，放開後點選 **Look Up** 即可查字；短按維持翻頁及原有選單功能，More 不新增字典入口。
@@ -59,7 +63,7 @@ v3.0.3 R3b 應用程式已於 2026-12-08 通過作者 Paper S3 實機驗收，�
 - **首次 USB 刷機**：使用電腦版 **Chrome 或 Edge** 等支援 Web Serial 的瀏覽器。
 - **放書**：將自己的 EPUB 與所需字型放到 microSD 卡；書籍和商用字型**不包含**在韌體中。
 - **雙機**：準備兩台 Paper S3，各自放入 microSD 卡；ESP-NOW 連動不需要家庭 Wi-Fi。
-- **3.0 Full Factory BIN**：[RipleyBookDual3.0-Full-Factory.bin](docs/firmware/RipleyBookDual3.0-Full-Factory.bin)（6,333,440 bytes；已通過實機刷機驗收）。
+- **3.0.4 Full Factory BIN**：[直接下載](https://github.com/2d-ripley/RipleyBook-DualS3-Flasher/releases/download/v3.0.4/RipleyBookDual3.0.4-Full-Factory.bin)（6,377,360 bytes；應用程式已實機驗收）。
 - **對應原始碼**：[RipleyBookDual-p-Source](https://github.com/2d-ripley/RipleyBookDual-p-Source/releases) 提供完整 Source ZIP 與 SHA-256。
 
 | 公開韌體 | 用途 | 安裝方式 |
@@ -228,7 +232,7 @@ Parallel 支援睡醒重連。結束連動時，各自的閱讀位置應保留�
 
 ## 韌體驗證與致謝
 
-**歷史版本 3.0 Full Factory 韌體（已通過實機驗收）**：[RipleyBookDual3.0-Full-Factory.bin](docs/firmware/RipleyBookDual3.0-Full-Factory.bin)  
+**歷史版本 3.0 Full Factory 韌體（已通過實機驗收）**：[RipleyBookDual3.0.4-Full-Factory.bin](https://github.com/2d-ripley/RipleyBook-DualS3-Flasher/releases/download/v3.0.4/RipleyBookDual3.0.4-Full-Factory.bin)  
 **硬體**：M5Stack Paper S3／ESP32-S3，16 MB Flash  
 **Factory 寫入位址**：`0x0`  
 **大小**：6,333,440 bytes  
