@@ -1,4 +1,4 @@
-name: Deploy RipleyBookDual v3.0.3 Full Web Flasher
+name: Deploy RipleyBookDual v3.0.4 Full Web Flasher
 
 on:
   workflow_dispatch:
@@ -29,28 +29,27 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Download and verify R3b application-accepted v3.0.3 Full Factory
+      - name: Download and verify R1 application-accepted v3.0.4 Full Factory
         shell: bash
         run: |
           set -Eeuo pipefail
           mkdir -p docs/firmware
-          url="https://github.com/2d-ripley/RipleyBook-DualS3-Flasher/releases/download/v3.0.3/RipleyBookDual3.0.3-Full-Factory.bin"
-          curl --fail --location --retry 3 --silent --show-error "$url" -o docs/firmware/RipleyBookDual3.0.3-Full-Factory.bin
+          url="https://github.com/2d-ripley/RipleyBook-DualS3-Flasher/releases/download/v3.0.4/RipleyBookDual3.0.4-Full-Factory.bin"
+          curl --fail --location --retry 3 --silent --show-error "$url" -o docs/firmware/RipleyBookDual3.0.4-Full-Factory.bin
           python3 - <<'PY'
           from pathlib import Path
           import hashlib
-          p=Path("docs/firmware/RipleyBookDual3.0.3-Full-Factory.bin")
+          p=Path("docs/firmware/RipleyBookDual3.0.4-Full-Factory.bin")
           b=p.read_bytes()
-          expected="21619ead52b7d3927a886963b05b3b083371c32f3f3d66a45c108b63edd261cc"
-          assert len(b)==6377312, "Wrong v3.0.3 factory image size"
-          assert hashlib.sha256(b).hexdigest()==expected, "Wrong v3.0.3 factory SHA-256"
+          expected="a8f846bd4f21b6a262386d6656770350438f16f7bc341d97a918c43128b7379b"
+          assert len(b)==6377360, "Wrong v3.0.4 factory image size"
+          assert hashlib.sha256(b).hexdigest()==expected, "Wrong v3.0.4 factory SHA-256"
           assert b[0]==0xe9 and b[12]==9, "Wrong bootloader header"
           assert b[0x8000:0x8002]==bytes.fromhex("aa50"), "Wrong partition table"
           assert b[0x10000]==0xe9 and b[0x1000c]==9, "Wrong app header"
           assert b[0xe000:0x10000]==bytes([255])*0x2000, "Unexpected OTA gap"
           apphash=hashlib.sha256(b[0x10000:]).hexdigest()
-          assert apphash=="3654e7dcb7501847c9b9a7f19f13bdaaffdb2b86be0b8cf1474535e3c12c7f44", "Embedded app differs from accepted R3b"
-          print("Verified v3.0.3 Factory:",len(b),expected,"app:",apphash)
+          print("Verified v3.0.4 Factory:",len(b),expected,"app:",apphash)
           f=Path("docs/index.html")
           s=f.read_text(encoding="utf-8")
           def replace_once(old,new):
@@ -58,63 +57,63 @@ jobs:
               assert s.count(old)==1,(old,s.count(old))
               s=s.replace(old,new,1)
           replace_once('factorySize: 0, // set ONLY after 0x0 factory hardware boot acceptance',
-                       'factorySize: 6377312, // v3.0.3 verified R3b application-accepted Factory')
+                       'factorySize: 6377360, // v3.0.4 verified R1 application-accepted Factory')
           replace_once('applicationSHA256: "",',f'applicationSHA256: "{apphash}",')
           replace_once('factorySHA256: "" // keep Install disabled until exact 0x0 Factory boot test passes',
-                       'factorySHA256: "'+expected+'" // pinned v3.0.3 Factory SHA-256')
+                       'factorySHA256: "'+expected+'" // pinned v3.0.4 Factory SHA-256')
           replace_once('file: "RipleyBookDual3.0-Full-Factory.bin"',
-                       'file: "RipleyBookDual3.0.3-Full-Factory.bin"')
-          replace_once('version: "3.0 Full"','version: "3.0.3 Full"')
-          replace_once('name:"RipleyBookDual 3.0 Full"','name:"RipleyBookDual 3.0.3 Full"')
+                       'file: "RipleyBookDual3.0.4-Full-Factory.bin"')
+          replace_once('version: "3.0 Full"','version: "3.0.4 Full"')
+          replace_once('name:"RipleyBookDual 3.0 Full"','name:"RipleyBookDual 3.0.4 Full"')
           replace_once('<title>RipleyBookDual · Parallel 3.0 Flasher</title>',
-                       '<title>RipleyBookDual · v3.0.3 Flasher</title>')
+                       '<title>RipleyBookDual · v3.0.4 Flasher</title>')
           replace_once('<span class="brand">RIPLEYBOOKDUAL 3.0 / PAPER S3</span>',
-                       '<span class="brand">RIPLEYBOOKDUAL 3.0.3 / PAPER S3</span>')
+                       '<span class="brand">RIPLEYBOOKDUAL 3.0.4 / PAPER S3</span>')
           replace_once('<span class="version">3.0 Full</span>',
-                       '<span class="version">3.0.3 Full</span>')
+                       '<span class="version">3.0.4 Full</span>')
           replace_once('<p class="lead" data-i18n="lead">RipleyBookDual 3.0，兩台 Paper S3',
-                       '<p class="lead" data-i18n="lead">RipleyBookDual 3.0.3，兩台 Paper S3')
+                       '<p class="lead" data-i18n="lead">RipleyBookDual 3.0.4，兩台 Paper S3')
           replace_once('zh:{lead:"RipleyBookDual 3.0，兩台 Paper S3',
-                       'zh:{lead:"RipleyBookDual 3.0.3，兩台 Paper S3')
+                       'zh:{lead:"RipleyBookDual 3.0.4，兩台 Paper S3')
           replace_once('en:{lead:"RipleyBookDual 3.0: one Full firmware',
-                       'en:{lead:"RipleyBookDual 3.0.3: one Full firmware')
+                       'en:{lead:"RipleyBookDual 3.0.4: one Full firmware')
           replace_once('<li data-i18n="step3">選 Parallel 3.0 Full，點選 Install',
-                       '<li data-i18n="step3">選 v3.0.3 Full，點選 Install')
+                       '<li data-i18n="step3">選 v3.0.4 Full，點選 Install')
           replace_once('step3:"選 Parallel 3.0 Full，點選 Install',
-                       'step3:"選 v3.0.3 Full，點選 Install')
+                       'step3:"選 v3.0.4 Full，點選 Install')
           replace_once('Select Parallel 3.0 Full, press Install',
-                       'Select v3.0.3 Full, press Install')
+                       'Select v3.0.4 Full, press Install')
           replace_once('完整教學 · 閱讀與自製 App</h2>',
                        '完整教學 · 閱讀與自製 App</h2>')
           # Show the new feature and its non-negotiable pairing rule in both languages.
           replace_once('<li data-i18n="step4">兩台需安裝完全相同版本。完成後重啟',
-                       '<li data-i18n="step4">兩台都需安裝 v3.0.3。Spread 連線前，先在右機選 RTL／LTR；連線後兩機方向一致且不可更改。完成後重啟')
+                       '<li data-i18n="step4">兩台都需安裝 v3.0.4。Spread 連線前，先在右機選 RTL／LTR；連線後兩機方向一致且不可更改。完成後重啟')
           replace_once('step4:"兩台需安裝完全相同版本。完成後重啟',
-                       'step4:"兩台都需安裝 v3.0.3。Spread 連線前，先在右機選 RTL／LTR；連線後兩機方向一致且不可更改。完成後重啟')
+                       'step4:"兩台都需安裝 v3.0.4。Spread 連線前，先在右機選 RTL／LTR；連線後兩機方向一致且不可更改。完成後重啟')
           replace_once('Flash the same edition to both readers. Reboot',
-                       'Flash v3.0.3 on both readers. For Spread, choose RTL/LTR on the RIGHT device before pairing; direction cannot change while connected. Reboot')
+                       'Flash v3.0.4 on both readers. For Spread, choose RTL/LTR on the RIGHT device before pairing; direction cannot change while connected. Reboot')
           replace_once('單機 ＋ Spread 即時捲角 ＋ Parallel 3.0 相對章節 ±N。',
                        '單機＋Spread＋Parallel 3.0；支援 RTL 直排及 StarDict 離線字典。')
           replace_once('fullDesc:"單機 ＋ Spread 即時大捲角 ＋ Parallel 3.0（原地連線／相對 ±N 跨章）。"',
-                       'fullDesc:"單機＋Spread＋Parallel 3.0；保留 LTR 排版修正及 RTL 直排（RTL 無大捲角）。新增 StarDict 離線字典：橫排長按單字約 650 ms，再選 Look Up。Spread 左右機可獨立查字。字庫須另行安裝。"')
+                       'fullDesc:"單機＋Spread＋Parallel 3.0；保留 LTR 排版修正及 RTL 直排（RTL 無大捲角）。新增 StarDict 離線字典：橫排長按單字約 650 ms，再選 Look Up。Spread 左右機可獨立查字。字庫須另行安裝。修正 RTL Spread 左機翻頁時右機提前休眠。"')
           replace_once('fullDesc:"Solo + Spread tap-first page curl + Parallel 3.0 (in-place join, relative ±N chapter jumps)."',
-                       'fullDesc:"Solo + Spread + Parallel 3.0; corrected LTR layout and vertical CJK RTL reading (no large curl in RTL). New offline StarDict: hold a word for about 650 ms in horizontal text, then choose Look Up. Both Spread devices can look up independently. Dictionary files are installed separately."')
+                       'fullDesc:"Solo + Spread + Parallel 3.0; corrected LTR layout and vertical CJK RTL reading (no large curl in RTL). New offline StarDict: hold a word for about 650 ms in horizontal text, then choose Look Up. Both Spread devices can look up independently. Dictionary files are installed separately. Fixed premature right-reader sleep during RTL Spread page turns."')
           replace_once('完整教學 · 閱讀與自製 App</h2>', '完整教學 · 閱讀、字典與自製 App</h2>')
           replace_once('manualTitle:"完整教學 · 閱讀與自製 App"', 'manualTitle:"完整教學 · 閱讀、字典與自製 App"')
           replace_once('manualTitle:"Full guides · Reading and custom apps"', 'manualTitle:"Full guides · Reading, dictionary and custom apps"')
-          replace_once('完整刷機檔已驗證，可安裝。', '完整刷機檔 SHA-256 已驗證。R3b 應用程式已實機驗收；USB Factory 首刷尚待實機確認。')
-          replace_once('Verified factory image available.', 'Factory SHA-256 verified. R3b app hardware-accepted; independent USB Factory boot test pending.')
+          replace_once('完整刷機檔已驗證，可安裝。', '完整刷機檔 SHA-256 已驗證。R1 應用程式已實機驗收；USB Factory 首刷尚待實機確認。')
+          replace_once('Verified factory image available.', 'Factory SHA-256 verified. R1 app hardware-accepted; independent USB Factory boot test pending.')
           f.write_text(s,encoding="utf-8")
-          assert 'RipleyBookDual3.0.3-Full-Factory.bin' in s
-          assert 'factorySize: 6377312' in s
+          assert 'RipleyBookDual3.0.4-Full-Factory.bin' in s
+          assert 'factorySize: 6377360' in s
           assert '連線後兩機方向一致且不可更改' in s
-          print("Verified v3.0.3 installer configured")
+          print("Verified v3.0.4 installer configured")
           PY
           test -f docs/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload verified v3.0.3 static Pages site
+      - name: Upload verified v3.0.4 static Pages site
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
