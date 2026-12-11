@@ -1,4 +1,4 @@
-# RipleyBookDual 3.0.2
+# RipleyBookDual 3.0.4
 
 **Two E-Ink readers. One book opened across both screens—or two books moving forward side by side.**
 
@@ -11,9 +11,13 @@ RipleyBookDual 3.0 is an EPUB reader firmware for the **M5Stack Paper S3**. Ther
 *Two Paper S3 readers can sit together like an open book—and close like one, too.*
 
 
+## Version update | v3.0.4 — Spread Sleep Fix
+
+Fixed premature right-reader auto-sleep during RTL Spread reading. Left-side page turns reset the right reader’s inactivity timer. LTR, synchronized sleep and offline dictionary functionality are preserved. R1 passed hardware tests; the Factory embeds the same app, with independent USB boot testing pending.
+
 ## Version update | v3.0.3 — Offline dictionary
 
-The v3.0.3 R3b application passed the author's Paper S3 hardware tests on December 8, 2026, including dictionary lookup on both sides in Spread. The public Full Factory image is being prepared from that exact application; USB installation of the new composite image still requires its own verification. Until publication, the one-click installer remains on v3.0.2.
+The v3.0.3 R3b application passed the author's Paper S3 hardware tests on December 8, 2026, including dictionary lookup on both sides in Spread. The v3.0.3 Factory was subsequently published.
 
 - Added local, offline StarDict dictionary lookup in horizontally laid-out EPUB text.
 - Hold a word steadily for about **650 ms**, release, then tap **Look Up**. Normal short taps still turn pages or open the original reader menu. There is no additional Look Up row in More.
@@ -59,7 +63,7 @@ The v3.0.3 R3b application passed the author's Paper S3 hardware tests on Decemb
 - **Initial USB installation:** desktop **Chrome or Edge** with Web Serial support.
 - **Books:** your own EPUB files and any desired fonts on microSD. Books and commercial fonts are **not included** in the firmware.
 - **Dual reading:** two Paper S3 readers, each with a microSD card. ESP-NOW pairing does not need home Wi-Fi.
-- **3.0 Full Factory BIN:** [RipleyBookDual3.0-Full-Factory.bin](docs/firmware/RipleyBookDual3.0-Full-Factory.bin) (6,333,440 bytes; installation verified on a real Paper S3).
+- **3.0.4 Full Factory BIN:** [Direct download](https://github.com/2d-ripley/RipleyBook-DualS3-Flasher/releases/download/v3.0.4/RipleyBookDual3.0.4-Full-Factory.bin) (6,377,360 bytes; app hardware-accepted).
 - **Corresponding source and checksums:** Download the complete Source ZIP from [RipleyBookDual-p-Source Releases](https://github.com/2d-ripley/RipleyBookDual-p-Source/releases).
 
 | Public firmware | Purpose | Installation |
@@ -228,7 +232,7 @@ Open **Apps → Sudoku** to pick a difficulty or continue an unfinished puzzle. 
 
 ## Firmware integrity and acknowledgments
 
-**Historical 3.0 Full Factory image (hardware-tested):** [RipleyBookDual3.0-Full-Factory.bin](docs/firmware/RipleyBookDual3.0-Full-Factory.bin)  
+**Historical 3.0 Full Factory image (hardware-tested):** [RipleyBookDual3.0.4-Full-Factory.bin](https://github.com/2d-ripley/RipleyBook-DualS3-Flasher/releases/download/v3.0.4/RipleyBookDual3.0.4-Full-Factory.bin)  
 **Hardware:** M5Stack Paper S3 / ESP32-S3, 16 MB flash  
 **Factory flash offset:** `0x0`  
 **File size:** 6,333,440 bytes  
